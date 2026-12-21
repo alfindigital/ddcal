@@ -8,6 +8,7 @@ import { ResultCard } from "@/components/ResultCard";
 import { DrawdownChart } from "@/components/DrawdownChart";
 import { ActionsRow } from "@/components/ActionsRow";
 import { InstallPrompt } from "@/components/InstallPrompt";
+import { HomeFaq } from "@/components/HomeFaq";
 
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Toaster } from "@/components/ui/sonner";
@@ -177,6 +178,8 @@ export function HomePage({ initial }: { initial: HomeInitial }) {
         </div>
 
         <InstallPrompt />
+
+        <HomeFaq />
 
         <div className="dd-fade mt-auto" style={{ animationDelay: "220ms" }}>
           <Footer />

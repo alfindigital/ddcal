@@ -45,3 +45,16 @@ A calculation aid, not investment advice.
 ## License
 
 [MIT](LICENSE)
+
+## Hosting statis di Cloudflare Pages
+
+Situs di-prerender ke HTML statis (TanStack Start `prerender`), tanpa Worker.
+
+```bash
+bun install --frozen-lockfile
+bun run build          # keluaran siap deploy: dist/client (gagal bila HTML rute publik < 100 kata / tag SEO hilang)
+bunx wrangler pages deploy dist/client --project-name ddcal-lotmetrik   # atau: bun run deploy
+```
+
+Domain produksi: https://ddcal.lotmetrik.my.id (pasang sebagai custom domain project `ddcal-lotmetrik`).
+Cek HTML hidup/lokal: `E2E_BASE_URL=<url> bun run check:built-html`.
