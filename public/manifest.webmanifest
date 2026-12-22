@@ -13,7 +13,7 @@
   "categories": ["finance", "productivity", "utilities"],
   "shortcuts": [
     { "name": "Equity Mode", "short_name": "Equity", "url": "/?mode=eq" },
-    { "name": "All drawdown levels", "short_name": "Levels", "url": "/drawdown" }
+    { "name": "All drawdown levels", "short_name": "Levels", "url": "/drawdown/" }
   ],
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },

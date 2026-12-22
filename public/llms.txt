@@ -18,9 +18,9 @@ Example: a 50% drawdown requires a 100% recovery. A 20% drawdown only requires a
 ## Pages
 
 - [Home / Calculator](https://ddcal.lotmetrik.my.id/): Interactive drawdown calculator.
-- [About](https://ddcal.lotmetrik.my.id/about): Full guide, formula, reference table, tips and FAQ.
-- [All drawdown levels](https://ddcal.lotmetrik.my.id/drawdown): List of drawdown levels from 5% to 99% with their required recovery.
-- Per-level page, e.g. [Drawdown 50%](https://ddcal.lotmetrik.my.id/drawdown/50).
+- [About](https://ddcal.lotmetrik.my.id/about/): Full guide, formula, reference table, tips and FAQ.
+- [All drawdown levels](https://ddcal.lotmetrik.my.id/drawdown/): List of drawdown levels from 5% to 99% with their required recovery.
+- Per-level page, e.g. [Drawdown 50%](https://ddcal.lotmetrik.my.id/drawdown/50/).
 
 ## Quick FAQ
 

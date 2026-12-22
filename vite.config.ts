@@ -28,51 +28,7 @@ export default defineConfig({
       filename: "sw.js",
       devOptions: { enabled: false },
       manifest: false, // We ship public/manifest.webmanifest manually.
-      workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,ico,webp,woff2}"],
-        // Don't precache the on-demand share-image chunk (html-to-image).
-        globIgnores: ["**/html-to-image*.js", "**/vendor-html-to-image*.js"],
-        // App-shell fallback only for unknown navigations — never for real routes
-        // like /drawdown/:dd or /about (those must hit the network/cache as themselves).
-        navigateFallback: "/",
-        navigateFallbackDenylist: [
-          /^\/~oauth/,
-          /^\/api\//,
-          /^\/drawdown/,
-          /^\/about/,
-          /^\/sitemap\.xml/,
-          /^\/robots\.txt/,
-          /^\/manifest\.webmanifest/,
-        ],
-        runtimeCaching: [
-          {
-            urlPattern: ({ request }) => request.mode === "navigate",
-            handler: "NetworkFirst",
-            options: {
-              cacheName: "html-pages",
-              networkTimeoutSeconds: 3,
-              expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 },
-            },
-          },
-          {
-            urlPattern: ({ url, sameOrigin }) =>
-              sameOrigin && /\/assets\/.*\.(js|css|woff2?|png|svg|webp|jpg)$/.test(url.pathname),
-            handler: "CacheFirst",
-            options: {
-              cacheName: "static-assets",
-              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 30 },
-            },
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/,
-            handler: "StaleWhileRevalidate",
-            options: {
-              cacheName: "google-fonts",
-              expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
-            },
-          },
-        ],
-      },
+      // Pengaturan service worker ada di scripts/postbuild.mjs.
     }),
   ],
 });

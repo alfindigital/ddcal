@@ -24,7 +24,7 @@ export function DrawdownHub() {
           {REFERENCE_BUCKETS.map((b) => (
             <a
               key={b}
-              href={`/drawdown/${b}`}
+              href={`/drawdown/${b}/`}
               className="flex items-center justify-between rounded-xl border bg-card px-3 py-2.5 transition-colors hover:border-primary"
             >
               <span className="font-display text-sm font-bold tabular text-foreground">-{b}%</span>

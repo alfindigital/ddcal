@@ -63,9 +63,12 @@ export function registerPWA(): void {
     return;
   }
 
-  window.addEventListener("load", () => {
+  const register = () => {
     navigator.serviceWorker.register(SW_PATH, { scope: "/" }).catch(() => {
       /* swallow — non-blocking */
     });
-  });
+  };
+  // React runs this after hydration, usually when "load" has already fired.
+  if (document.readyState === "complete") register();
+  else window.addEventListener("load", register, { once: true });
 }

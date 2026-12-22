@@ -17,9 +17,9 @@ export const Route = createFileRoute("/drawdown/$dd")({
       meta: buildMeta({
         title: m.title,
         description: m.description,
-        url: `${SITE_URL}/drawdown/${dd}`,
+        url: `${SITE_URL}/drawdown/${dd}/`,
       }),
-      links: canonical(`/drawdown/${dd}`),
+      links: canonical(`/drawdown/${dd}/`),
       scripts: [{ type: "application/ld+json", children: JSON.stringify(softwareJsonLd()) }],
     };
   },

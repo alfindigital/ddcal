@@ -22,7 +22,7 @@ export function LandingPage({ dd }: { dd: number }) {
         <Header />
 
         <a
-          href="/drawdown"
+          href="/drawdown/"
           className="inline-flex w-fit items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-primary"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> {t("landing.back")}
@@ -66,7 +66,7 @@ export function LandingPage({ dd }: { dd: number }) {
             {related.map((b) => (
               <a
                 key={b}
-                href={`/drawdown/${b}`}
+                href={`/drawdown/${b}/`}
                 className="rounded-lg border bg-card px-3 py-1.5 text-xs font-bold tabular text-foreground transition-colors hover:border-primary hover:text-primary"
               >
                 -{b}%
