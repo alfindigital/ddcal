@@ -5,7 +5,13 @@ import { generateSW } from "workbox-build";
 const { count, size, warnings } = await generateSW({
   globDirectory: "dist/client",
   globPatterns: ["**/*.{js,css,html,svg,png,ico,webp,woff2}"],
-  globIgnores: ["sw.js", "404.html", "workbox-*.js", "**/html-to-image*.js", "**/vendor-html-to-image*.js"],
+  globIgnores: [
+    "sw.js",
+    "404.html",
+    "workbox-*.js",
+    "**/html-to-image*.js",
+    "**/vendor-html-to-image*.js",
+  ],
   swDest: "dist/client/sw.js",
   skipWaiting: true,
   clientsClaim: true,
