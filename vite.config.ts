@@ -18,7 +18,7 @@ export default defineConfig({
       crawlLinks: true,
       failOnError: true,
       // Tautan ?dd=N menulis ke index.html yang sama; cukup rute bersih.
-      filter: ({ path }) => !path.includes("?"),
+      filter: ({ path }: { path: string }) => !path.includes("?"),
     },
   },
   plugins: [

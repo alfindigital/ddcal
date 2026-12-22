@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { fallback, zodValidator } from "@tanstack/zod-adapter";
 import { z } from "zod";
 import { HomePage } from "@/components/HomePage";
 import { SITE_URL, buildMeta, canonical } from "@/lib/seo";
@@ -10,14 +9,14 @@ const DEFAULT_AWAL = 10_000_000;
 const DEFAULT_SISA = 7_000_000;
 
 const searchSchema = z.object({
-  dd: fallback(z.number().int().min(1).max(99), DEFAULT_DD).optional(),
-  mode: fallback(z.enum(["pct", "eq"]), "pct").optional(),
-  awal: fallback(z.number().int().min(0).max(1_000_000_000_000), DEFAULT_AWAL).optional(),
-  sisa: fallback(z.number().int().min(0).max(1_000_000_000_000), DEFAULT_SISA).optional(),
+  dd: z.number().int().min(1).max(99).optional().catch(DEFAULT_DD),
+  mode: z.enum(["pct", "eq"]).optional().catch("pct"),
+  awal: z.number().int().min(0).max(1_000_000_000_000).optional().catch(DEFAULT_AWAL),
+  sisa: z.number().int().min(0).max(1_000_000_000_000).optional().catch(DEFAULT_SISA),
 });
 
 export const Route = createFileRoute("/")({
-  validateSearch: zodValidator(searchSchema),
+  validateSearch: searchSchema,
   head: () => ({
     meta: buildMeta({ url: `${SITE_URL}/` }),
     links: canonical("/"),

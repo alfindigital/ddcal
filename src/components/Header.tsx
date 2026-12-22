@@ -35,7 +35,7 @@ export function Header({ currentDrawdown: _ }: { currentDrawdown?: number } = {}
 
       <nav className="flex items-center gap-1">
         <IconButton asChild aria-label={t("nav.about")} title={t("nav.about")}>
-          <Link to="/about">
+          <Link to="/about/">
             <Info className="h-4 w-4" />
           </Link>
         </IconButton>
