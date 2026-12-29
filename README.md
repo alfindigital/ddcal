@@ -36,7 +36,7 @@ Built with TanStack Start, React 19, Tailwind CSS v4 and Vite. Routes are in `sr
 
 ## Privacy
 
-Calculations run in your browser. Google Analytics is only loaded if `VITE_GA_ID` is set, and the live site is hosted on Lovable, which adds its own visitor statistics script.
+Calculations run in your browser. Google Analytics is only loaded if `VITE_GA_ID` is set. The live site is statically hosted on Cloudflare Pages (`ddcal-lotmetrik`).
 
 ## Disclaimer
 
